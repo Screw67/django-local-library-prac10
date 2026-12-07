@@ -1,0 +1,25 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ page_title }}</h1>
+
+    <ul>
+        {% for copy in copies %}
+            <li>
+                Примірник №{{ copy.id }}:
+                <a href="{% url 'book-detail' copy.book.pk %}">
+                    {{ copy.book.title }}
+                </a>
+                - читач: {{ copy.borrower }}.
+
+                {% if copy.due_back %}
+                    Повернути до - {{ copy.due_back }}.
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>Виданих примірників немає</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

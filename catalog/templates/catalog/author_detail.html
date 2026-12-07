@@ -1,0 +1,22 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ author }}{% endblock %}
+
+{% block content %}
+
+    <h1>{{ author }}</h1>
+
+    <h2>Книги автора</h2>
+
+    <ul>
+        {% for book in author.book_set.all %}
+            <li>
+                <a href="{% url 'book-detail' book.pk %}">
+                    {{ book.title }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Книг цього автора поки немає.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Місцева бібліотека{% endblock %}</title>
+</head>
+<body>
+
+
+    <nav>
+        <a href="{% url 'index' %}">Головна</a>
+        <a href="{% url 'books' %}">Усі книги</a>
+        <a href="{% url 'authors' %}">Усі автори</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'my-books' %}">Мої книги</a>
+
+            {% if perms.catalog.can_view_all_loans %}
+                <a href="{% url 'all-loans' %}">Усі видачі</a>
+            {% endif %}
+
+            <span>Користувач: {{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Вийти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Увійти</a>
+        {% endif %}
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% if is_paginated %}
+        <div>
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+            {% endif %}
+
+            <span>
+                Сторінка {{ page_obj.number }}
+                із {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Далі</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

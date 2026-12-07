@@ -1,0 +1,32 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+    <h1>{{ page_title }}</h1>
+    <p>{{ message }}</p>
+
+    <h2>Статистика бібліотеки</h2>
+
+    <ul>
+        <li>Книг: {{ num_books }}</li>
+        <li>Авторів: {{ num_authors }}</li>
+        <li>Жанрів: {{ num_genres }}</li>
+        <li>Примірників: {{ num_instances }}</li>
+        <li>Доступних примірників: {{ num_available }}</li>
+    </ul>
+
+    <h2>Наші книги</h2>
+
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} - {{ book.author }}</li>
+        {% empty %}
+            <li>Книг поки немає.</li>
+        {% endfor %}
+    </ul>
+
+    <p>Відкриттів головної сторінки у сессії: {{ num_visits }}</p>
+
+{% endblock %}
